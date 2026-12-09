@@ -26,11 +26,13 @@ jobs:
       - run: npm ci
       - run: npm run build -- --mode pages
       # 앱은 /wall-simulator/ 아래에, 루트(/kimwood_zip_page/)는 앱으로 이동시키는 페이지
+      # 가계부 자동화 키트(정적 페이지)는 /auto-budget-kit/ 아래에
       - name: Assemble site
         run: |
           mkdir -p site/wall-simulator
           cp -R dist/. site/wall-simulator/
           cp pages/index.html site/index.html
+          cp -R pages/auto-budget-kit site/auto-budget-kit
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

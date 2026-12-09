@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가계부 자동화 키트</title>
+<meta name="claude:search" content="구글 시트 템플릿과 Claude로 가계부를 매달 자동 정리하는 방법을 개인용과 함께용(부부·커플)으로 나눠 설명한 안내서입니다. 처음에 용도를 고르면 템플릿 사본 만들기, Claude 연결, 처음 알려줄 정보, 매달 준비할 자료, 완성된 시트 보는 법이 각각 나옵니다. 흑백 톤의 간단한 사용 설명서, 가계부 템플릿 안내 페이지라고도 부를 수 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE friendly how-to for people new to AI: pick one path, three steps, short sentences
+   IDEA an Apple support page: soft grey canvas, white rounded cards, one blue accent, a segmented control
+   PICTURE two large choice tiles (혼자 / 함께) that switch the whole guide, mirrored by a sticky segmented control
+   COLOUR #f5f5f7 canvas, white cards, ink #1d1d1f, system blue #0071e3; dark mode on black with #1c1c1e cards
+   TYPE Pretendard throughout, heavy display tracking, 17px body
+   LAYOUT title, choice tiles, sticky glass bar, then cards: 처음 한 번 / 매달 / 결과물 보는 법 / FAQ */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--panel:light-dark(#f5f5f7,#2c2c2e);--rule:light-dark(#e5e5ea,#38383a);--head:light-dark(#0071e3,#2997ff);--headink:#ffffff;--fill:light-dark(#e8f1fd,#0b2a4a);--fillink:light-dark(#0057b0,#9ccaff);--up:light-dark(#e3342f,#ff6961);--down:light-dark(#0071e3,#64a8ff);--glass:light-dark(rgba(245,245,247,.78),rgba(0,0,0,.72))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.15;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(36px,6vw,58px);margin:0 0 14px;letter-spacing:-.04em}
+h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 6px}
+h3{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
+p{margin:0 0 12px;max-width:64ch}
+a{color:var(--head)}
+header{padding:clamp(48px,8vw,96px) 0 28px;text-align:center}
+header .lede{margin-inline:auto}
+.lede{font-size:clamp(18px,2.2vw,21px);max-width:44em;color:var(--mute);line-height:1.55}
+.pick-t{margin:36px 0 14px;font-weight:600;font-size:17px;color:var(--mute);max-width:none}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);transition:transform .2s ease,box-shadow .2s ease}
+.pick button:hover{transform:translateY(-2px)}
+.pick button:focus-visible{outline:3px solid var(--head);outline-offset:3px}
+.pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--head),0 8px 24px rgba(0,113,227,.15)}
+.pick svg{width:64px;height:64px}
+.pick b{display:block;font-size:21px;line-height:1.25;letter-spacing:-.025em}
+.pick span{display:block;color:var(--mute);font-size:15px;line-height:1.5;margin-top:4px}
+.pick em{display:inline-block;font-style:normal;font-size:13px;font-weight:600;margin-top:10px;padding:3px 11px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.pick button[aria-pressed=true] em{background:var(--head);color:var(--headink)}
+@media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
+nav.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);margin:0 calc(-1*max(4vw,16px));background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule)}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+nav .links a:hover{background:var(--panel)}
+nav .links a:focus-visible{outline:2px solid var(--head)}
+.seg{display:inline-flex;background:light-dark(#e3e3e8,#2c2c2e);border-radius:10px;padding:2px;flex:none}
+.seg button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:6px 16px;border-radius:8px;color:var(--mute);min-height:20px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:focus-visible{outline:2px solid var(--head)}
+section{background:var(--card);border-radius:24px;padding:clamp(24px,4vw,44px);margin:20px 0}
+section:first-of-type{margin-top:24px}
+.sub{color:var(--mute);margin-bottom:18px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:0;padding-bottom:0}
+.num{width:32px;height:32px;border-radius:50%;background:var(--head);color:var(--headink);display:grid;place-items:center;font-weight:700;font-size:16px;margin-top:2px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--head);color:var(--headink);font-weight:600;text-decoration:none;font-size:16px;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.path span{background:var(--panel);border-radius:8px;padding:4px 12px;font-size:15px;font-weight:500;white-space:nowrap}
+.path i{font-style:normal;color:var(--mute)}
+.tell{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.tell li{background:var(--panel);border-radius:14px;padding:12px 14px;font-size:15.5px;font-weight:600}
+.tell li small{display:block;color:var(--mute);font-size:13.5px;font-weight:400}
+@media(max-width:720px){.tell{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.tell{grid-template-columns:minmax(0,1fr)}}
+.prompt{background:var(--panel);border-radius:16px;overflow:hidden;margin:14px 0 8px}
+.prompt .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 10px 0 18px;font-weight:600;font-size:14px;color:var(--mute)}
+button.copy{font:600 14px "Pretendard Variable",Pretendard,sans-serif;min-height:34px;padding:0 16px;border-radius:999px;border:0;background:var(--card);color:var(--head);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+button.copy:focus-visible{outline:2px solid var(--head);outline-offset:2px}
+.prompt pre{margin:0;padding:10px 18px 18px;font:16px/1.75 "Pretendard Variable",Pretendard,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.blank{background:var(--fill);color:var(--fillink);padding:1px 6px;border-radius:6px;font-weight:600}
+.example{background:var(--fill);border-radius:16px;padding:16px 20px;margin-top:12px}
+.example p{margin:0;font-size:16px}
+.example .t{font-size:13.5px;color:var(--fillink);font-weight:600;margin:0 0 4px}
+.example .t+p+.t{margin-top:14px}
+.give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.give>div{position:relative;background:var(--panel);border-radius:18px;padding:20px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.give>div.rec{background:var(--card);box-shadow:0 0 0 2px var(--head)}
+.give svg{width:44px;height:44px}
+.give b{display:block;font-size:17px;line-height:1.35;margin-bottom:4px;letter-spacing:-.02em}
+.give span{display:block;color:var(--mute);font-size:15px;line-height:1.55}
+.give .alt{display:block;margin-top:10px;font-size:14px;color:var(--ink);background:light-dark(#fff,#1c1c1e);border-radius:10px;padding:8px 12px}
+.give>div.rec .alt{background:var(--panel)}
+.give .badge,.badge{display:inline-block;vertical-align:2px;margin-left:8px;font-size:12px;font-weight:700;background:var(--head);color:var(--headink);padding:2px 10px;border-radius:999px}
+@media(max-width:700px){.give{grid-template-columns:minmax(0,1fr)}}
+.after{background:var(--panel);border-radius:18px;padding:18px 22px;margin-top:18px}
+.after ul{margin:8px 0 0;padding-left:20px}
+.after li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.cards div{background:var(--panel);border-radius:18px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.cards span{font-size:14px;color:var(--mute);font-weight:500}
+.cards b{font-size:clamp(24px,3vw,30px);line-height:1.2;white-space:nowrap;letter-spacing:-.03em}
+.cards small{font-size:13.5px;color:var(--mute)}
+.up{color:var(--up) !important}.down{color:var(--down) !important}
+.note{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+@media(max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tabs div{background:var(--panel);border-radius:18px;padding:18px 20px}
+.tabs div.main{grid-column:1/-1;background:var(--fill)}
+.tabs b{font-size:17px;letter-spacing:-.02em}
+.tabs .who{float:right;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--card);padding:2px 10px;border-radius:999px;margin-top:1px}
+.tabs div.main .who{color:var(--fillink)}
+.tabs p{margin:6px 0 0;font-size:15.5px;color:var(--mute)}
+.tabs ul{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+@media(max-width:640px){.tabs{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--head);font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{padding:20px 0 64px;color:var(--mute);font-size:14px;text-align:center}
+body.solo .couple,body.couple .solo{display:none}
+@media(prefers-reduced-motion:reduce){.pick button{transition:none}.pick button:hover{transform:none}}
+</style>
+</head>
+<body class="couple">
+<div class="wrap">
+<header>
+<h1>가계부 자동화, 세 단계면 끝</h1>
+<p class="lede">구글 시트 템플릿을 복사하고, Claude에 연결한 다음, 매달 통장·카드 내역을 보내면 Claude가 가계부를 알아서 정리해요. 표를 만들거나 수식을 몰라도 돼요.</p>
+<p class="pick-t">누구의 가계부인가요?</p>
+<div class="pick" role="group" aria-label="가계부 종류 선택">
+<button type="button" data-m="solo" aria-pressed="false">
+<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--fill)"/><circle cx="36" cy="27" r="10" fill="var(--head)"/><path d="M17 58c2-11 10-17 19-17s17 6 19 17" fill="var(--head)"/></svg>
+<div><b>혼자 쓸 거예요</b><span>내 통장과 카드, 내 자산을 한눈에</span><em>개인용</em></div>
+</button>
+<button type="button" data-m="couple" aria-pressed="true">
+<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--fill)"/><circle cx="27" cy="29" r="8.5" fill="var(--head)"/><circle cx="46" cy="29" r="8.5" fill="var(--head)" opacity=".55"/><path d="M11 57c2-9 8-14 16-14s14 5 16 14" fill="var(--head)"/><path d="M30 57c2-9 8-14 16-14s14 5 16 14" fill="var(--head)" opacity=".55"/></svg>
+<div><b>둘이 함께 쓸 거예요</b><span>부부·커플이 공동 생활비와 두 사람 자산을 같이</span><em>함께용</em></div>
+</button>
+</div>
+</header>
+</div>
+
+<div class="wrap">
+<nav class="bar" aria-label="목차">
+<div class="links"><a href="#once">처음 한 번</a><a href="#monthly">매달 할 일</a><a href="#result">결과물 보는 법</a><a href="#faq">자주 묻는 질문</a></div><div class="seg" role="group" aria-label="가계부 종류"><button type="button" data-m="solo" aria-pressed="false">개인용</button><button type="button" data-m="couple" aria-pressed="true">함께용</button></div>
+</nav>
+
+<section id="once">
+<h2>처음 한 번만 <span class="solo" style="color:var(--mute);font-size:.6em;font-weight:600">· 개인용</span><span class="couple" style="color:var(--mute);font-size:.6em;font-weight:600">· 함께용</span></h2>
+<p class="sub">세 가지를 순서대로 하면 준비가 끝나요.</p>
+
+<div class="step"><div class="num">1</div><div>
+<h3>가계부 시트 복사하기</h3>
+<p>버튼을 누르고 '사본 만들기'를 누르면 내 구글 드라이브에 가계부가 생겨요. 열린 시트의 주소(링크)를 복사해 두세요.</p>
+<a class="btn solo" href="https://docs.google.com/spreadsheets/d/1jpvUgU75sJI2hUPOUFsCebCdYoAaQHl2CBaMKDNt9X8/copy">개인용 템플릿 사본 만들기</a>
+<a class="btn couple" href="https://docs.google.com/spreadsheets/d/1HwXfTR5UUmbuZ8vNIAxkXIk5F0kHFruvjVzVYYYPfrE/copy">함께용 템플릿 사본 만들기</a>
+<p class="couple note" style="margin-top:10px">두 사람이 같이 보려면, 복사한 시트를 공유 버튼으로 상대에게도 '편집자'로 공유하세요.</p>
+</div></div>
+
+<div class="step"><div class="num">2</div><div>
+<h3>Claude에 구글 드라이브 연결하기</h3>
+<p>Claude가 내 시트를 열고 고칠 수 있게 허락하는 단계예요. Claude 앱이나 claude.ai에서:</p>
+<div class="path"><span>설정</span><i>→</i><span>커넥터</span><i>→</i><span>Google Drive 연결</span><i>→</i><span>구글 계정으로 허용</span></div>
+<p>한 번만 하면 계속 유지돼요.</p>
+</div></div>
+
+<div class="step"><div class="num">3</div><div>
+<h3>Claude에게 처음 정보 알려주기</h3>
+<p>새 대화에 아래 문장을 붙여 넣고, 해당하는 정보만 편하게 적어서 보내요. 정해진 형식은 없고, 없는 항목은 비워 두면 돼요.</p>
+<ul class="tell solo">
+<li>이름<small>안 적으면 '나'로 표시</small></li>
+<li>시작하는 달<small>가계부를 쓰기 시작할 달</small></li>
+<li>사는 곳<small>월세·전세·자가·본가</small></li>
+<li>쓰는 통장·카드·페이<small>월급·생활비·저축 통장 구분용</small></li>
+<li>묶인 저축<small>청약, 청년도약계좌, 적금</small></li>
+<li>대출<small>전세대출·학자금 등, 매달 갚는 돈</small></li>
+</ul>
+<ul class="tell couple">
+<li>두 사람 이름<small>대시보드에 이름으로 표시</small></li>
+<li>시작하는 달<small>가계부를 쓰기 시작할 달</small></li>
+<li>생활비 분담 방식<small>공동 통장에 누가 얼마</small></li>
+<li>용돈<small>매달 자동으로 소비에 들어가요</small></li>
+<li>집 시세, 대출<small>순자산 계산에 쓰여요</small></li>
+<li>우리 집 카테고리<small>반려동물, 육아 등</small></li>
+</ul>
+<div class="prompt"><div class="bar"><span>처음 설정 부탁</span><button class="copy" type="button" data-t="t1">복사</button></div>
+<pre id="t1">내 가계부 시트를 처음 설정해줘. 시트의 'Claude 안내' 탭을 먼저 읽고 '처음 설정' 순서대로 해줘. 내가 적지 않은 항목은 비워 두고, 나중에 알려주면 그때 채워줘.
+
+시트 링크: ○○
+
+정보:
+</pre></div>
+<div class="example solo">
+<p class="t">이렇게 적으면 돼요 (예시)</p>
+<p>이름은 지은이야. 1월부터 쓸 거야. 원룸 월세 살아. 월급은 신한 통장으로 받아서 생활비는 토스 통장으로 옮겨 쓰고, 카드는 현대카드 하나 써. 청약이랑 청년도약계좌 하고 있어. 학자금 대출이 1,000만 원 남았고 매달 10만 원씩 갚아.</p>
+<p class="t">본가에 살고 대출이 없다면</p>
+<p>1월부터 쓸 거야. 본가에 살고, 생활비는 토스 통장에서 써. 대출은 없어.</p>
+</div>
+<div class="example couple">
+<p class="t">이렇게 적으면 돼요 (예시)</p>
+<p>이름은 민수, 지은이야. 1월부터 쓸 거야. 생활비는 공동 통장에 각자 매달 150만 원씩 넣어. 용돈은 각자 30만 원. 집 시세는 3억, 대출은 1억을 2026년 3월에 받았고 연 4%, 매달 50만 원씩 갚아.</p>
+<p class="t">집이나 대출이 없다면</p>
+<p>이름은 민수, 지은이야. 1월부터 쓸 거야. 공동 통장에 각자 100만 원씩 넣고, 용돈은 따로 없어.</p>
+</div>
+<p class="sub" style="margin:10px 0 0">Claude가 끝나면 무엇을 바꿨는지 알려줘요.</p>
+</div></div>
+</section>
+
+<section id="monthly">
+<h2>매달 할 일</h2>
+<p class="sub">매달 초, 지난달 내역으로 한 번만 하면 돼요.</p>
+
+<h3>① 알려줄 수 있는 정보 (준비할 것)</h3>
+<p class="sub" style="margin-bottom:6px">있는 것만 주면 돼요. 파일로 받을 수 있는 건 파일이 가장 정확해요.</p>
+<div class="give solo">
+<div class="rec"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M16 15h16M16 21h16M16 27h10" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><rect x="26" y="29" width="16" height="11" rx="2" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/></svg><div><b>통장 거래내역 파일<span class="badge">추천</span></b><span>주로 쓰는 통장(생활비 통장)을 은행 앱 거래내역에서 '내보내기'로 받은 엑셀·CSV 파일. 기간은 1일~말일.</span><span class="alt">내보내기가 없는 은행이면 거래내역 화면을 캡처해 주세요.</span></div></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="3" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/><path d="M5 19h38" stroke="var(--ink)" stroke-width="3"/><path d="M11 29h9" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><div><b>카드 사용내역</b><span>카드사 앱이나 홈페이지에서 월별 이용내역을 엑셀로 받으면 가장 좋아요.</span><span class="alt">파일로 받을 수 없으면 월별 내역 화면을 캡처해 주세요. 맨 위 월 총액 화면도 꼭 함께요.</span></div></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19L24 8l18 11" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="19" width="32" height="4" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/><path d="M13 24v13M20 24v13M28 24v13M35 24v13M7 40h34" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><div><b>통장 잔액 캡처</b><span>월급·저축·청약 통장처럼 거래내역 파일을 주지 않은 통장들의 잔액. 자산관리 앱에서 한 화면에 보이게 찍으면 편해요.</span></div></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M11 32l8-9 6 5 13-13" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="15" r="3" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/></svg><div><b>투자 캡처 (있으면)</b><span>증권 앱의 '총 투자 자산' 화면과 종목 화면. IRP·연금저축 계좌도 함께요.</span></div></div>
+</div>
+<div class="give couple">
+<div class="rec"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M16 15h16M16 21h16M16 27h10" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><rect x="26" y="29" width="16" height="11" rx="2" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/></svg><div><b>공동 통장 거래내역 파일<span class="badge">추천</span></b><span>생활비를 모으는 공동 통장(모임통장 등)을 은행 앱에서 '내보내기'로 받은 엑셀·CSV 파일. 기간은 1일~말일.</span><span class="alt">내보내기가 없는 은행이면 거래내역 화면을 캡처해 주세요.</span></div></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="3" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/><path d="M5 19h38" stroke="var(--ink)" stroke-width="3"/><path d="M11 29h9" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><div><b>생활비로 쓰는 카드 내역</b><span>공동 생활비를 내는 카드(누구 명의든)의 월별 이용내역. 엑셀로 받으면 가장 좋아요.</span><span class="alt">파일로 받을 수 없으면 월별 내역 화면을 캡처해 주세요. 맨 위 월 총액 화면도 꼭 함께요.</span></div></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19L24 8l18 11" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="19" width="32" height="4" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/><path d="M13 24v13M20 24v13M28 24v13M35 24v13M7 40h34" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><div><b>두 사람 통장 잔액 캡처</b><span>두 사람의 모든 통장 잔액. 부부가 함께 보는 자산관리 화면이 있으면 한 장으로 충분해요.</span></div></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M11 32l8-9 6 5 13-13" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="15" r="3" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/></svg><div><b>투자 캡처 (있으면)</b><span>증권 앱의 '총 투자 자산'과 종목 화면을 사람별로, 같은 날에. IRP·연금저축도 함께요.</span></div></div>
+</div>
+<p class="sub">캡처는 겹치게 여러 장 찍어도 괜찮아요. 거래할 때 앱에 메모를 남기면 분류가 더 정확해져요.</p>
+
+<h3>② 자료를 첨부하고 이 문장을 보내요</h3>
+<div class="prompt"><div class="bar"><span>매달 업데이트 부탁</span><button class="copy" type="button" data-t="t2">복사</button></div>
+<pre id="t2">가계부 ○월 업데이트해줘. 시트의 'Claude 안내' 탭을 먼저 읽고 그대로 따라 해줘. 자료는 첨부한 파일이야.
+
+시트 링크: ○○
+이번 달 수입(알면 적고, 모르면 지워도 돼): ○○</pre></div>
+
+<div class="after">
+<h3>③ Claude가 끝나면</h3>
+<ul>
+<li><b>확인 질문에 답해요.</b> "이 결제가 뭐예요?"처럼 모르는 것만 물어봐요.</li>
+<li><b>수입은 Claude에게 말해도 되고, 직접 적어도 돼요.</b> "이번 달 월급 300만 원, 부수입 20만 원<span class="couple">, 민수 월급 300만 원</span>"처럼 말하면 수입 탭에 넣어줘요. 거래내역에서 월급처럼 보이는 입금은 Claude가 먼저 물어봐요.</li>
+<li><b>원하면 한 달 회고도 부탁해요.</b> "가계부 ○월 회고 코멘트 써줘. 'Claude 안내' 탭 기준으로."</li>
+</ul>
+</div>
+</section>
+
+<section id="result">
+<h2>결과물 보는 법</h2>
+<p class="sub">시트를 열면 탭이 여러 개 있지만, 평소에는 대시보드만 보면 돼요. 직접 손대는 탭은 노란 칸이 있는 몇 곳뿐이에요.</p>
+
+<h3>완성되면 대시보드 맨 위에 이렇게 보여요</h3>
+<div class="cards">
+<div><span>순자산</span><b>3억원</b><small class="up">지난달 대비 +500만원</small></div>
+<div><span>가용자산</span><b>1억원</b><small class="up">지난달 대비 +200만원</small></div>
+<div><span>이번 달 소비</span><b>250만원</b><small class="down">지난달 대비 −30만원</small></div>
+<div><span>이번 달 남은 돈</span><b>150만원</b><small>저축률 30%</small></div>
+</div>
+<p class="note">숫자는 예시예요. 빨강은 지난달보다 늘었다는 뜻, 파랑은 줄었다는 뜻이에요.</p>
+
+<h3 style="margin-top:28px">탭별로 이렇게 써요</h3>
+<div class="tabs">
+<div class="main"><span class="who">매달 보기</span><b>대시보드</b>
+<ul>
+<li>맨 위 노란 칸 <b>조회 월</b>을 바꾸면 그 달 숫자로 바뀌어요. 지난 달도 언제든 다시 볼 수 있어요.</li>
+<li>요약 카드: 순자산, 가용자산(바로 쓸 수 있는 돈), 이번 달 소비, 남은 돈, 투자 손익</li>
+<li>카테고리 표와 막대 차트: 어디에 얼마 썼는지, 지난달보다 늘었는지</li>
+<li class="couple">오른쪽: 사람별로 정리된 통장 잔액과 보유 종목</li>
+<li class="solo">오른쪽: 통장 잔액과 보유 종목, 투자 표에서 연금과 나머지를 나눠 보기</li>
+<li>맨 아래: 이번 달 회고와 AI 코멘트</li>
+</ul></div>
+<div><span class="who">가끔 손보기</span><b>지출</b><p>Claude가 넣은 거래 목록이에요. 주황색 줄은 확인이 필요한 거래예요. 카테고리 칸을 눌러 목록에서 고르면 바로 반영돼요.</p></div>
+<div><span class="who">말하거나 입력</span><b>수입</b><p>월급, 부수입이 쌓이는 곳이에요. Claude에게 말하면 넣어주고, 직접 적어도 돼요. <span class="couple">누가 벌었는지도 함께 기록돼요. </span>월별 합계는 자동이에요.</p></div>
+<div><span class="who">처음 한 번</span><b>카테고리</b><p>노란 칸에 카테고리별 월 예산을 넣으면 대시보드에 '예산 잔액'이 생겨요.</p></div>
+<div><span class="who">매달 쓰기</span><b>회고</b><p>'줄일 카테고리'와 '수기 코멘트'를 적어요. 달마다 쌓여서 나중에 돌아보기 좋아요.</p></div>
+<div><span class="who">참고용</span><b>고정비</b><p>관리비, 구독료처럼 매달 나가는 돈을 모아 보는 목록이에요. 체크한 '용돈'만 매달 자동으로 소비에 들어가요.</p></div>
+<div><span class="who">바꾸고 싶을 때</span><b>Claude 안내</b><p>Claude가 따르는 정리 규칙이에요. 문장을 고치면 다음 달부터 그 기준으로 정리해요.</p></div>
+<div><span class="who">자동</span><b>계좌 · 투자</b><p>Claude가 매달 잔액과 종목을 쌓아요. 따로 손댈 필요는 없어요.</p></div>
+<div><span class="who">바뀔 때만</span><b>부동산·부채</b><p>집 시세는 바뀔 때만 새로 적어요. 대출 남은 원금은 조건만 넣어 두면 매달 자동 계산돼요.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>AI나 엑셀을 전혀 몰라도 되나요?</summary><p>네. 시트는 이미 다 만들어져 있고, Claude에게는 위의 문장 두 개만 쓰면 돼요. 정리 규칙은 시트 안 'Claude 안내' 탭에 들어 있어서 매번 설명할 필요가 없어요.</p></details>
+<details><summary>새 대화에서 부탁해도 지난달이랑 똑같이 정리되나요?</summary><p>네. Claude가 매번 'Claude 안내' 탭과 지난달 기록을 먼저 읽고 같은 기준으로 정리해요. 시트 링크만 꼭 넣어 주세요.</p></details>
+<details class="solo"><summary>월급 통장에서 생활비 통장으로 옮긴 돈도 지출로 잡히나요?</summary><p>아니요. 내 계좌끼리 옮긴 돈, 적금·청약 납입, 카드대금 출금, 페이 충전은 빼고 정리해요. 처음 설정 때 쓰는 통장을 알려주면 더 정확해요.</p></details>
+<details class="solo"><summary>친구랑 더치페이한 건 어떻게 되나요?</summary><p>내가 전부 결제하고 친구들이 정산 송금을 해주면, 받은 만큼 빼고 내 몫만 소비로 잡아요. 내가 친구에게 송금했으면 그 송금이 소비로 들어가요.</p></details>
+<details class="couple"><summary>각자 공동 통장에 넣는 생활비는 어떻게 처리되나요?</summary><p>수입이나 지출이 아니라 돈을 옮긴 것이라 빼고 정리해요. 처음 설정 때 분담 방식을 알려주면 Claude가 기억해 두고 매달 구분해요.</p></details>
+<details><summary>캡처를 하나 빼먹었어요.</summary><p>지난달 금액을 그대로 가져와서 계산하고, 무엇이 빠졌는지 알려줘요. 나중에 화면을 보내면 실제 값으로 바꿔요.</p></details>
+<details><summary>개인정보는 괜찮나요?</summary><p>복사한 시트는 내 구글 드라이브에만 있고 기본이 비공개예요. 캡처에 계좌번호나 실명이 보이면 가리고 보내도 괜찮아요.</p></details>
+</section>
+
+<footer><p>템플릿 탭: 대시보드 · Claude 안내 · 지출 · 수입 · 고정비 · 계좌 · 투자 · 부동산·부채 · 카테고리 · 회고</p></footer>
+</div>
+<script>
+{
+  const body=document.body;
+  const btns=document.querySelectorAll('.pick button, .seg button');
+  const set=(m,save)=>{
+    body.classList.remove('solo','couple');body.classList.add(m);
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+    if(save){try{localStorage.setItem('kit-mode',m)}catch(e){}}
+  };
+  let start='couple';
+  const h=location.hash.replace('#','');
+  if(h==='solo'||h==='couple')start=h;else{try{const s=localStorage.getItem('kit-mode');if(s==='solo'||s==='couple')start=s}catch(e){}}
+  set(start,false);
+  btns.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.m,true);document.getElementById('once').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+  window.addEventListener('hashchange',()=>{const x=location.hash.replace('#','');if(x==='solo'||x==='couple')set(x,true)});
+  document.querySelectorAll('.prompt pre').forEach(p=>{p.innerHTML=p.innerHTML.replace(/○○/g,'<span class="blank">○○</span>')});
+  document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',async()=>{
+    const el=document.getElementById(b.dataset.t);
+    let ok=false;
+    try{await navigator.clipboard.writeText(el.textContent);ok=true}catch(e){
+      const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);
+    }
+    b.textContent=ok?'복사됨':'선택됨, 복사하세요';
+    setTimeout(()=>{b.textContent='복사'},1800);
+  }));
+}
+</script>
+</body>
+</html>
